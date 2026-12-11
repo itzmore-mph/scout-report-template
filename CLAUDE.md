@@ -9,9 +9,11 @@ A generator for two-page football scouting reports (1920 x 1080 pages). Input: o
 ## Commands
 
 ```
-# setup (Windows venv already exists at .venv/)
-.venv\Scripts\activate
-pip install -r requirements.txt
+# setup with uv (pin 3.12: very new Python versions may lack wheels for
+# matplotlib/pandas/playwright; on macOS only python3 exists outside the venv)
+uv venv --python 3.12
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+uv pip install -r requirements.txt
 playwright install chromium
 
 # render a report (the demo pair is the smoke test)

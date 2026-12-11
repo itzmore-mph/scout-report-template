@@ -25,12 +25,14 @@ Output per report: one PNG per page (3840 x 2160), a two-page PDF and a self-con
 
 ## Quick start
 
-Requires Python 3.10 or newer.
+Requires [uv](https://docs.astral.sh/uv/) and Python 3.10 or newer. uv downloads the pinned Python
+version itself if it is missing. 3.12 is pinned because very new Python releases may not have wheels
+for matplotlib, pandas or playwright yet.
 
 ```
-python -m venv .venv
+uv venv --python 3.12
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+uv pip install -r requirements.txt
 playwright install chromium        # headless browser that renders PNG and PDF
 
 python generate_report.py reports/example_cb.yaml data/demo_wyscout_export.xlsx
