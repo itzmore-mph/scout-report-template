@@ -10,3 +10,4 @@ config/local/
 reports/*
 !reports/TEMPLATE.yaml
 !reports/example_cb.yaml
+AGENTS.md
